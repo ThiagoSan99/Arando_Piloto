@@ -45,7 +45,7 @@ class MigracionContextoSesionTests(TransactionTestCase):
 
     def tearDown(self):
         try:
-            self.migrar(self.actual)
+            self.migrar(MigrationExecutor(connection).loader.graph.leaf_nodes("seguimiento"))
         finally:
             super().tearDown()
 

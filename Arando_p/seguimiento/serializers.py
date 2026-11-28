@@ -98,6 +98,7 @@ class ZonaSerializer(serializers.ModelSerializer):
 # ==========================================
 
 class InstitucionSerializer(serializers.ModelSerializer):
+    municipio_id = serializers.CharField(source="municipio_catalogo_id", read_only=True, allow_null=True)
 
     zona_nombre = serializers.CharField(
         source="zona.nombre",
@@ -136,6 +137,7 @@ class InstitucionSerializer(serializers.ModelSerializer):
             "codigo_dane",
             "direccion",
             "municipio",
+            "municipio_id",
             "zona",
             "zona_nombre",
             "departamento_nombre",
@@ -225,11 +227,13 @@ class EstudianteSerializer(serializers.ModelSerializer):
 
     aula_nombre = serializers.CharField(
         source="aula.nombre",
+        allow_null=True,
         read_only=True
     )
 
     clei_codigo = serializers.CharField(
         source="clei.codigo",
+        allow_null=True,
         read_only=True
     )
 

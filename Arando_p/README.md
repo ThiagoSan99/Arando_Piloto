@@ -60,6 +60,43 @@ casos, desde `Arando_p`, aplica las migraciones pendientes y arranca Django.
 .\.venv\Scripts\python.exe manage.py runserver
 ```
 
+## Carga inicial de habilitados SIMAT 2026
+
+El comando usa la hoja «Base enviada y cruce» del comparativo oficial. Para revisar
+el conteo, añade `--simular`. Para cargar, aplica las migraciones y ejecuta:
+
+```powershell
+python manage.py importar_habilitados_2026 "ruta/al/comparativo.xlsx"
+```
+
+Solo se incorporan las filas con el resultado «Habilitado (CLEI 2 a 6)». Cada
+estudiante recibe el siguiente código disponible al final de la serie `E` de cinco
+dígitos, en orden del N° de la fuente. El estado inicial es «Habilitado para
+matrícula». El aula queda vacía y se conserva el CLEI cuando el archivo lo indica.
+La referencia al N°, zona, ETC y municipio se consulta en el administrador de Django.
+Repetir el mismo archivo conserva los códigos. Una versión distinta requiere
+conciliar por los códigos emitidos, ya que el N° pertenece al corte original.
+
+Para el corte del 23 de noviembre de 2026, el siguiente comando concilia ambos
+archivos y conserva el código de cada estudiante. Admite `--simular`.
+
+```powershell
+python manage.py actualizar_corte_20261123 "ruta/al/comparativo.xlsx" "ruta/al/corte_23_11_2026.xlsx"
+```
+
+Este corte incluye a los 178 aprobados adicionales de Cesar en CLEI II. El
+administrador muestra ETC, municipio, punto focal reportado e IE/sede de origen
+de la información. El número del corte se conserva junto al número del comparativo
+para rastrear ambas referencias. La asignación de aula y la matrícula siguen
+sus propios procesos.
+
+El catálogo municipal del piloto usa los códigos de cinco dígitos de
+[DIVIPOLA](https://www.datos.gov.co/d/gdxc-w37w). En PostgreSQL, la columna
+`municipio_id` de la habilitación o de la institución referencia
+`seguimiento_municipio.codigo_dane`. En Django la relación se llama
+`municipio_catalogo`. El campo `municipio` conserva el texto recibido.
+El catálogo inicial cubre los 24 municipios identificados en este corte.
+
 ## Retomar el trabajo
 
 - [Sesiones automáticas](docs/03_sesiones_automaticas.md). Flujo de creación de

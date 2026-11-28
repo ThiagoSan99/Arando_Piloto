@@ -1,0 +1,383 @@
+{
+  "info": {
+    "name": "Arando · API piloto",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{usuario}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{clave}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "usuario",
+      "value": ""
+    },
+    {
+      "key": "clave",
+      "value": ""
+    },
+    {
+      "key": "matriculaId",
+      "value": ""
+    },
+    {
+      "key": "codigoEstudiante",
+      "value": ""
+    },
+    {
+      "key": "asistenciaId",
+      "value": ""
+    },
+    {
+      "key": "autorizadoPor",
+      "value": ""
+    },
+    {
+      "key": "fechaDecision",
+      "value": "2026-11-20"
+    }
+  ],
+  "item": [
+    {
+      "name": "Consultas",
+      "item": [
+        {
+          "name": "estado",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/estado/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "proyectos",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/proyectos/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "departamentos",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/departamentos/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "zonas",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/zonas/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "instituciones",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/instituciones/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "aulas",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/aulas/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "clei",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/clei/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "docentes",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/docentes/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "estudiantes",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/estudiantes/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "horarios",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/horarios/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "sesiones",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/sesiones/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "asistencias",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/asistencias/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "alertas",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/alertas/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "seguimientos",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/seguimientos/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Horas por matrícula",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/matriculas/{{matriculaId}}/horas/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Riesgo por estudiante (staff)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/estudiantes/{{codigoEstudiante}}/riesgo/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Escritura en datos de prueba",
+      "item": [
+        {
+          "name": "Registrar revalidación (staff)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/revalidaciones/",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"asistencia\": {{asistenciaId}},\n  \"decision\": \"APROBADA\",\n  \"tipo_autorizador\": \"DOCENTE\",\n  \"autorizado_por\": \"{{autorizadoPor}}\",\n  \"motivo\": \"Validación con datos de prueba\",\n  \"fecha_decision\": \"{{fechaDecision}}\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

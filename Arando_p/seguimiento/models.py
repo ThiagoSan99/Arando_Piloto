@@ -44,6 +44,39 @@ class Departamento(models.Model):
     def __str__(self):
         return self.nombre
 
+class MunicipioManager(models.Manager):
+    def indice_territorial(self):
+        from .municipios import indice_municipal
+
+        return indice_municipal(self.values_list("departamento__nombre", "nombre", "codigo_dane"))
+
+
+class Municipio(models.Model):
+    objects = MunicipioManager()
+    codigo_dane = models.CharField(
+        "código DIVIPOLA", primary_key=True, max_length=5,
+        validators=[RegexValidator(r"\A[0-9]{5}\Z", "Se requieren cinco dígitos.")],
+    )
+    nombre = models.CharField(max_length=150)
+    departamento = models.ForeignKey(Departamento, on_delete=models.PROTECT, related_name="municipios")
+
+    class Meta:
+        ordering = ["departamento__nombre", "nombre"]
+        constraints = [
+            models.UniqueConstraint(fields=["departamento", "nombre"], name="municipio_nombre_por_departamento")
+        ]
+
+    def __str__(self):
+        return f"{self.nombre} ({self.departamento.nombre})"
+
+    def clean(self):
+        super().clean()
+        if self.departamento_id and self.codigo_dane:
+            prefijo = self.departamento.codigo_dane
+            if prefijo and not self.codigo_dane.startswith(prefijo):
+                raise ValidationError({"codigo_dane": "El código debe comenzar por el código del departamento."})
+
+
 class Zona(models.Model):
     proyecto = models.ForeignKey(
         Proyecto,
@@ -98,6 +131,10 @@ class Institucion(models.Model):
     municipio = models.CharField(
         max_length=150,
         blank=True
+    )
+    municipio_catalogo = models.ForeignKey(
+        Municipio, db_column="municipio_id", on_delete=models.PROTECT,
+        null=True, blank=True, related_name="instituciones",
     )
 
     activa = models.BooleanField(default=True)
@@ -232,6 +269,7 @@ class Docente(models.Model):
 
 class Estudiante(models.Model):
     class Estado(models.TextChoices):
+        HABILITADO = "HABILITADO", "Habilitado para matrícula"
         ACTIVO = "ACTIVO", "Activo"
         APROBADO = "APROBADO", "Aprobado"
         RETIRADO = "RETIRADO", "Retirado"
@@ -244,12 +282,16 @@ class Estudiante(models.Model):
     aula = models.ForeignKey(
         Aula,
         on_delete=models.PROTECT,
+        null=True,
+        blank=True,
         related_name="estudiantes"
     )
 
     clei = models.ForeignKey(
         CLEI,
         on_delete=models.PROTECT,
+        null=True,
+        blank=True,
         related_name="estudiantes"
     )
 
@@ -277,9 +319,16 @@ class Estudiante(models.Model):
         verbose_name = "Estudiante"
         verbose_name_plural = "Estudiantes"
         ordering = ["codigo"]
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(estado="HABILITADO")
+                | models.Q(aula__isnull=False, clei__isnull=False),
+                name="estudiante_asignado_o_habilitado",
+            ),
+        ]
 
     def __str__(self):
-        return f"{self.codigo} - {self.clei.codigo}"
+        return f"{self.codigo} - {self.clei.codigo}" if self.clei_id else self.codigo
 
     def porcentaje_asistencia(self):
 
@@ -302,6 +351,40 @@ class Estudiante(models.Model):
         ).count()
 
         return round((presentes / total) * 100, 2)
+
+class CargaInicialSIMAT(models.Model):
+    anio = models.PositiveSmallIntegerField(primary_key=True)
+    huella_archivo = models.CharField(max_length=64)
+
+
+class HabilitacionSIMAT(models.Model):
+    carga = models.ForeignKey(CargaInicialSIMAT, on_delete=models.PROTECT)
+    numero_fuente = models.PositiveIntegerField()
+    estudiante = models.OneToOneField(
+        Estudiante, on_delete=models.PROTECT, related_name="habilitacion_simat"
+    )
+    zona = models.PositiveSmallIntegerField()
+    etc = models.CharField(max_length=100)
+    municipio = models.CharField(max_length=150, blank=True)
+    municipio_catalogo = models.ForeignKey(
+        Municipio, db_column="municipio_id", on_delete=models.PROTECT,
+        null=True, blank=True, related_name="habilitaciones",
+    )
+    punto_focal = models.CharField("punto focal reportado", max_length=200, blank=True)
+    ie_sede_origen = models.CharField("IE / sede de origen de la información", max_length=250, blank=True)
+    fecha_corte = models.DateField(null=True, blank=True)
+    numero_en_corte = models.PositiveIntegerField(null=True, blank=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["carga", "numero_fuente"], name="numero_unico_carga_simat"
+            ),
+            models.UniqueConstraint(
+                fields=["carga", "fecha_corte", "numero_en_corte"], name="fila_unica_corte_simat"
+            ),
+        ]
+
 
 class Horario(models.Model):
     class DiaSemana(models.IntegerChoices):
