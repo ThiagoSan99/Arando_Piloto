@@ -963,6 +963,27 @@ class AsignacionDocenteCLEI(models.Model):
             f"CLEI {self.clei.codigo}"
         )
 
+class RecepcionKoboZona1(models.Model):
+    """Envío de prueba del formulario zonal, con los códigos del XLSForm."""
+
+    formulario_uid = models.CharField(max_length=100)
+    envio_id = models.PositiveBigIntegerField()
+    contexto = models.JSONField()
+    fecha = models.DateField()
+    hora_inicio = models.TimeField()
+    hora_fin = models.TimeField()
+    marcas = models.JSONField()
+    sesion = models.ForeignKey(SesionClase, on_delete=models.PROTECT, null=True, blank=True)
+    recibida_en = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["formulario_uid", "envio_id"], name="zona1_uid_envio_unico",
+            ),
+        ]
+
+
 class FormularioKobo(models.Model):
     """Contexto institucional autorizado para un formulario de un grupo.
 

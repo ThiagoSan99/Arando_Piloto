@@ -1,0 +1,924 @@
+{
+  "aulas": {
+    "z1_aula_6": {
+      "docente": "z1_docente_5",
+      "institucion": "z1_institucion_4",
+      "punto_focal": "z1_punto_focal_3",
+      "municipio": "z1_municipio_2",
+      "departamento": "z1_departamento_1",
+      "campos": [
+        "asistencia_z1_aula_6_1",
+        "asistencia_z1_aula_6_2"
+      ],
+      "etiquetas": {
+        "departamento": "Antioquia",
+        "municipio": "Apartadó",
+        "institucion": "Institución de prueba",
+        "punto_focal": "Comunidad aledaña",
+        "docente": "Docente de prueba A",
+        "aula": "Aula de prueba A1"
+      },
+      "estudiantes": {
+        "asistencia_z1_aula_6_1": "PRUEBA-Z1-01-1",
+        "asistencia_z1_aula_6_2": "PRUEBA-Z1-01-2"
+      }
+    },
+    "z1_aula_7": {
+      "docente": "z1_docente_5",
+      "institucion": "z1_institucion_4",
+      "punto_focal": "z1_punto_focal_3",
+      "municipio": "z1_municipio_2",
+      "departamento": "z1_departamento_1",
+      "campos": [
+        "asistencia_z1_aula_7_1",
+        "asistencia_z1_aula_7_2"
+      ],
+      "etiquetas": {
+        "departamento": "Antioquia",
+        "municipio": "Apartadó",
+        "institucion": "Institución de prueba",
+        "punto_focal": "Comunidad aledaña",
+        "docente": "Docente de prueba A",
+        "aula": "Aula de prueba A2"
+      },
+      "estudiantes": {
+        "asistencia_z1_aula_7_1": "PRUEBA-Z1-02-1",
+        "asistencia_z1_aula_7_2": "PRUEBA-Z1-02-2"
+      }
+    },
+    "z1_aula_9": {
+      "docente": "z1_docente_8",
+      "institucion": "z1_institucion_4",
+      "punto_focal": "z1_punto_focal_3",
+      "municipio": "z1_municipio_2",
+      "departamento": "z1_departamento_1",
+      "campos": [
+        "asistencia_z1_aula_9_1",
+        "asistencia_z1_aula_9_2"
+      ],
+      "etiquetas": {
+        "departamento": "Antioquia",
+        "municipio": "Apartadó",
+        "institucion": "Institución de prueba",
+        "punto_focal": "Comunidad aledaña",
+        "docente": "Docente de prueba B",
+        "aula": "Aula de prueba B1"
+      },
+      "estudiantes": {
+        "asistencia_z1_aula_9_1": "PRUEBA-Z1-03-1",
+        "asistencia_z1_aula_9_2": "PRUEBA-Z1-03-2"
+      }
+    },
+    "z1_aula_10": {
+      "docente": "z1_docente_8",
+      "institucion": "z1_institucion_4",
+      "punto_focal": "z1_punto_focal_3",
+      "municipio": "z1_municipio_2",
+      "departamento": "z1_departamento_1",
+      "campos": [
+        "asistencia_z1_aula_10_1",
+        "asistencia_z1_aula_10_2"
+      ],
+      "etiquetas": {
+        "departamento": "Antioquia",
+        "municipio": "Apartadó",
+        "institucion": "Institución de prueba",
+        "punto_focal": "Comunidad aledaña",
+        "docente": "Docente de prueba B",
+        "aula": "Aula de prueba B2"
+      },
+      "estudiantes": {
+        "asistencia_z1_aula_10_1": "PRUEBA-Z1-04-1",
+        "asistencia_z1_aula_10_2": "PRUEBA-Z1-04-2"
+      }
+    },
+    "z1_aula_15": {
+      "docente": "z1_docente_14",
+      "institucion": "z1_institucion_13",
+      "punto_focal": "z1_punto_focal_12",
+      "municipio": "z1_municipio_11",
+      "departamento": "z1_departamento_1",
+      "campos": [
+        "asistencia_z1_aula_15_1",
+        "asistencia_z1_aula_15_2"
+      ],
+      "etiquetas": {
+        "departamento": "Antioquia",
+        "municipio": "Dabeiba",
+        "institucion": "Institución de prueba",
+        "punto_focal": "ETCR Llano Grande",
+        "docente": "Docente de prueba A",
+        "aula": "Aula de prueba A1"
+      },
+      "estudiantes": {
+        "asistencia_z1_aula_15_1": "PRUEBA-Z1-05-1",
+        "asistencia_z1_aula_15_2": "PRUEBA-Z1-05-2"
+      }
+    },
+    "z1_aula_16": {
+      "docente": "z1_docente_14",
+      "institucion": "z1_institucion_13",
+      "punto_focal": "z1_punto_focal_12",
+      "municipio": "z1_municipio_11",
+      "departamento": "z1_departamento_1",
+      "campos": [
+        "asistencia_z1_aula_16_1",
+        "asistencia_z1_aula_16_2"
+      ],
+      "etiquetas": {
+        "departamento": "Antioquia",
+        "municipio": "Dabeiba",
+        "institucion": "Institución de prueba",
+        "punto_focal": "ETCR Llano Grande",
+        "docente": "Docente de prueba A",
+        "aula": "Aula de prueba A2"
+      },
+      "estudiantes": {
+        "asistencia_z1_aula_16_1": "PRUEBA-Z1-06-1",
+        "asistencia_z1_aula_16_2": "PRUEBA-Z1-06-2"
+      }
+    },
+    "z1_aula_18": {
+      "docente": "z1_docente_17",
+      "institucion": "z1_institucion_13",
+      "punto_focal": "z1_punto_focal_12",
+      "municipio": "z1_municipio_11",
+      "departamento": "z1_departamento_1",
+      "campos": [
+        "asistencia_z1_aula_18_1",
+        "asistencia_z1_aula_18_2"
+      ],
+      "etiquetas": {
+        "departamento": "Antioquia",
+        "municipio": "Dabeiba",
+        "institucion": "Institución de prueba",
+        "punto_focal": "ETCR Llano Grande",
+        "docente": "Docente de prueba B",
+        "aula": "Aula de prueba B1"
+      },
+      "estudiantes": {
+        "asistencia_z1_aula_18_1": "PRUEBA-Z1-07-1",
+        "asistencia_z1_aula_18_2": "PRUEBA-Z1-07-2"
+      }
+    },
+    "z1_aula_19": {
+      "docente": "z1_docente_17",
+      "institucion": "z1_institucion_13",
+      "punto_focal": "z1_punto_focal_12",
+      "municipio": "z1_municipio_11",
+      "departamento": "z1_departamento_1",
+      "campos": [
+        "asistencia_z1_aula_19_1",
+        "asistencia_z1_aula_19_2"
+      ],
+      "etiquetas": {
+        "departamento": "Antioquia",
+        "municipio": "Dabeiba",
+        "institucion": "Institución de prueba",
+        "punto_focal": "ETCR Llano Grande",
+        "docente": "Docente de prueba B",
+        "aula": "Aula de prueba B2"
+      },
+      "estudiantes": {
+        "asistencia_z1_aula_19_1": "PRUEBA-Z1-08-1",
+        "asistencia_z1_aula_19_2": "PRUEBA-Z1-08-2"
+      }
+    },
+    "z1_aula_24": {
+      "docente": "z1_docente_23",
+      "institucion": "z1_institucion_22",
+      "punto_focal": "z1_punto_focal_21",
+      "municipio": "z1_municipio_20",
+      "departamento": "z1_departamento_1",
+      "campos": [
+        "asistencia_z1_aula_24_1",
+        "asistencia_z1_aula_24_2"
+      ],
+      "etiquetas": {
+        "departamento": "Antioquia",
+        "municipio": "Mutatá",
+        "institucion": "Institución de prueba",
+        "punto_focal": "Chadó Arriba",
+        "docente": "Docente de prueba A",
+        "aula": "Aula de prueba A1"
+      },
+      "estudiantes": {
+        "asistencia_z1_aula_24_1": "PRUEBA-Z1-09-1",
+        "asistencia_z1_aula_24_2": "PRUEBA-Z1-09-2"
+      }
+    },
+    "z1_aula_25": {
+      "docente": "z1_docente_23",
+      "institucion": "z1_institucion_22",
+      "punto_focal": "z1_punto_focal_21",
+      "municipio": "z1_municipio_20",
+      "departamento": "z1_departamento_1",
+      "campos": [
+        "asistencia_z1_aula_25_1",
+        "asistencia_z1_aula_25_2"
+      ],
+      "etiquetas": {
+        "departamento": "Antioquia",
+        "municipio": "Mutatá",
+        "institucion": "Institución de prueba",
+        "punto_focal": "Chadó Arriba",
+        "docente": "Docente de prueba A",
+        "aula": "Aula de prueba A2"
+      },
+      "estudiantes": {
+        "asistencia_z1_aula_25_1": "PRUEBA-Z1-10-1",
+        "asistencia_z1_aula_25_2": "PRUEBA-Z1-10-2"
+      }
+    },
+    "z1_aula_27": {
+      "docente": "z1_docente_26",
+      "institucion": "z1_institucion_22",
+      "punto_focal": "z1_punto_focal_21",
+      "municipio": "z1_municipio_20",
+      "departamento": "z1_departamento_1",
+      "campos": [
+        "asistencia_z1_aula_27_1",
+        "asistencia_z1_aula_27_2"
+      ],
+      "etiquetas": {
+        "departamento": "Antioquia",
+        "municipio": "Mutatá",
+        "institucion": "Institución de prueba",
+        "punto_focal": "Chadó Arriba",
+        "docente": "Docente de prueba B",
+        "aula": "Aula de prueba B1"
+      },
+      "estudiantes": {
+        "asistencia_z1_aula_27_1": "PRUEBA-Z1-11-1",
+        "asistencia_z1_aula_27_2": "PRUEBA-Z1-11-2"
+      }
+    },
+    "z1_aula_28": {
+      "docente": "z1_docente_26",
+      "institucion": "z1_institucion_22",
+      "punto_focal": "z1_punto_focal_21",
+      "municipio": "z1_municipio_20",
+      "departamento": "z1_departamento_1",
+      "campos": [
+        "asistencia_z1_aula_28_1",
+        "asistencia_z1_aula_28_2"
+      ],
+      "etiquetas": {
+        "departamento": "Antioquia",
+        "municipio": "Mutatá",
+        "institucion": "Institución de prueba",
+        "punto_focal": "Chadó Arriba",
+        "docente": "Docente de prueba B",
+        "aula": "Aula de prueba B2"
+      },
+      "estudiantes": {
+        "asistencia_z1_aula_28_1": "PRUEBA-Z1-12-1",
+        "asistencia_z1_aula_28_2": "PRUEBA-Z1-12-2"
+      }
+    },
+    "z1_aula_32": {
+      "docente": "z1_docente_31",
+      "institucion": "z1_institucion_30",
+      "punto_focal": "z1_punto_focal_29",
+      "municipio": "z1_municipio_20",
+      "departamento": "z1_departamento_1",
+      "campos": [
+        "asistencia_z1_aula_32_1",
+        "asistencia_z1_aula_32_2"
+      ],
+      "etiquetas": {
+        "departamento": "Antioquia",
+        "municipio": "Mutatá",
+        "institucion": "Institución de prueba",
+        "punto_focal": "NAR San José de León",
+        "docente": "Docente de prueba A",
+        "aula": "Aula de prueba A1"
+      },
+      "estudiantes": {
+        "asistencia_z1_aula_32_1": "PRUEBA-Z1-13-1",
+        "asistencia_z1_aula_32_2": "PRUEBA-Z1-13-2"
+      }
+    },
+    "z1_aula_33": {
+      "docente": "z1_docente_31",
+      "institucion": "z1_institucion_30",
+      "punto_focal": "z1_punto_focal_29",
+      "municipio": "z1_municipio_20",
+      "departamento": "z1_departamento_1",
+      "campos": [
+        "asistencia_z1_aula_33_1",
+        "asistencia_z1_aula_33_2"
+      ],
+      "etiquetas": {
+        "departamento": "Antioquia",
+        "municipio": "Mutatá",
+        "institucion": "Institución de prueba",
+        "punto_focal": "NAR San José de León",
+        "docente": "Docente de prueba A",
+        "aula": "Aula de prueba A2"
+      },
+      "estudiantes": {
+        "asistencia_z1_aula_33_1": "PRUEBA-Z1-14-1",
+        "asistencia_z1_aula_33_2": "PRUEBA-Z1-14-2"
+      }
+    },
+    "z1_aula_35": {
+      "docente": "z1_docente_34",
+      "institucion": "z1_institucion_30",
+      "punto_focal": "z1_punto_focal_29",
+      "municipio": "z1_municipio_20",
+      "departamento": "z1_departamento_1",
+      "campos": [
+        "asistencia_z1_aula_35_1",
+        "asistencia_z1_aula_35_2"
+      ],
+      "etiquetas": {
+        "departamento": "Antioquia",
+        "municipio": "Mutatá",
+        "institucion": "Institución de prueba",
+        "punto_focal": "NAR San José de León",
+        "docente": "Docente de prueba B",
+        "aula": "Aula de prueba B1"
+      },
+      "estudiantes": {
+        "asistencia_z1_aula_35_1": "PRUEBA-Z1-15-1",
+        "asistencia_z1_aula_35_2": "PRUEBA-Z1-15-2"
+      }
+    },
+    "z1_aula_36": {
+      "docente": "z1_docente_34",
+      "institucion": "z1_institucion_30",
+      "punto_focal": "z1_punto_focal_29",
+      "municipio": "z1_municipio_20",
+      "departamento": "z1_departamento_1",
+      "campos": [
+        "asistencia_z1_aula_36_1",
+        "asistencia_z1_aula_36_2"
+      ],
+      "etiquetas": {
+        "departamento": "Antioquia",
+        "municipio": "Mutatá",
+        "institucion": "Institución de prueba",
+        "punto_focal": "NAR San José de León",
+        "docente": "Docente de prueba B",
+        "aula": "Aula de prueba B2"
+      },
+      "estudiantes": {
+        "asistencia_z1_aula_36_1": "PRUEBA-Z1-16-1",
+        "asistencia_z1_aula_36_2": "PRUEBA-Z1-16-2"
+      }
+    },
+    "z1_aula_42": {
+      "docente": "z1_docente_41",
+      "institucion": "z1_institucion_40",
+      "punto_focal": "z1_punto_focal_39",
+      "municipio": "z1_municipio_38",
+      "departamento": "z1_departamento_37",
+      "campos": [
+        "asistencia_z1_aula_42_1",
+        "asistencia_z1_aula_42_2"
+      ],
+      "etiquetas": {
+        "departamento": "Cesar",
+        "municipio": "Manaure",
+        "institucion": "Institución de prueba",
+        "punto_focal": "ETCR Simón Trinidad – vereda Tierra Grata",
+        "docente": "Docente de prueba A",
+        "aula": "Aula de prueba A1"
+      },
+      "estudiantes": {
+        "asistencia_z1_aula_42_1": "PRUEBA-Z1-17-1",
+        "asistencia_z1_aula_42_2": "PRUEBA-Z1-17-2"
+      }
+    },
+    "z1_aula_43": {
+      "docente": "z1_docente_41",
+      "institucion": "z1_institucion_40",
+      "punto_focal": "z1_punto_focal_39",
+      "municipio": "z1_municipio_38",
+      "departamento": "z1_departamento_37",
+      "campos": [
+        "asistencia_z1_aula_43_1",
+        "asistencia_z1_aula_43_2"
+      ],
+      "etiquetas": {
+        "departamento": "Cesar",
+        "municipio": "Manaure",
+        "institucion": "Institución de prueba",
+        "punto_focal": "ETCR Simón Trinidad – vereda Tierra Grata",
+        "docente": "Docente de prueba A",
+        "aula": "Aula de prueba A2"
+      },
+      "estudiantes": {
+        "asistencia_z1_aula_43_1": "PRUEBA-Z1-18-1",
+        "asistencia_z1_aula_43_2": "PRUEBA-Z1-18-2"
+      }
+    },
+    "z1_aula_45": {
+      "docente": "z1_docente_44",
+      "institucion": "z1_institucion_40",
+      "punto_focal": "z1_punto_focal_39",
+      "municipio": "z1_municipio_38",
+      "departamento": "z1_departamento_37",
+      "campos": [
+        "asistencia_z1_aula_45_1",
+        "asistencia_z1_aula_45_2"
+      ],
+      "etiquetas": {
+        "departamento": "Cesar",
+        "municipio": "Manaure",
+        "institucion": "Institución de prueba",
+        "punto_focal": "ETCR Simón Trinidad – vereda Tierra Grata",
+        "docente": "Docente de prueba B",
+        "aula": "Aula de prueba B1"
+      },
+      "estudiantes": {
+        "asistencia_z1_aula_45_1": "PRUEBA-Z1-19-1",
+        "asistencia_z1_aula_45_2": "PRUEBA-Z1-19-2"
+      }
+    },
+    "z1_aula_46": {
+      "docente": "z1_docente_44",
+      "institucion": "z1_institucion_40",
+      "punto_focal": "z1_punto_focal_39",
+      "municipio": "z1_municipio_38",
+      "departamento": "z1_departamento_37",
+      "campos": [
+        "asistencia_z1_aula_46_1",
+        "asistencia_z1_aula_46_2"
+      ],
+      "etiquetas": {
+        "departamento": "Cesar",
+        "municipio": "Manaure",
+        "institucion": "Institución de prueba",
+        "punto_focal": "ETCR Simón Trinidad – vereda Tierra Grata",
+        "docente": "Docente de prueba B",
+        "aula": "Aula de prueba B2"
+      },
+      "estudiantes": {
+        "asistencia_z1_aula_46_1": "PRUEBA-Z1-20-1",
+        "asistencia_z1_aula_46_2": "PRUEBA-Z1-20-2"
+      }
+    },
+    "z1_aula_49": {
+      "docente": "z1_docente_48",
+      "institucion": "z1_institucion_47",
+      "punto_focal": "z1_punto_focal_39",
+      "municipio": "z1_municipio_38",
+      "departamento": "z1_departamento_37",
+      "campos": [
+        "asistencia_z1_aula_49_1",
+        "asistencia_z1_aula_49_2"
+      ],
+      "etiquetas": {
+        "departamento": "Cesar",
+        "municipio": "Manaure",
+        "institucion": "INSTITUCION EDUCATIVA SAN ANTONIO – SEDE CASA GRANDE",
+        "punto_focal": "ETCR Simón Trinidad – vereda Tierra Grata",
+        "docente": "Docente de prueba A",
+        "aula": "Aula de prueba A1"
+      },
+      "estudiantes": {
+        "asistencia_z1_aula_49_1": "PRUEBA-Z1-21-1",
+        "asistencia_z1_aula_49_2": "PRUEBA-Z1-21-2"
+      }
+    },
+    "z1_aula_50": {
+      "docente": "z1_docente_48",
+      "institucion": "z1_institucion_47",
+      "punto_focal": "z1_punto_focal_39",
+      "municipio": "z1_municipio_38",
+      "departamento": "z1_departamento_37",
+      "campos": [
+        "asistencia_z1_aula_50_1",
+        "asistencia_z1_aula_50_2"
+      ],
+      "etiquetas": {
+        "departamento": "Cesar",
+        "municipio": "Manaure",
+        "institucion": "INSTITUCION EDUCATIVA SAN ANTONIO – SEDE CASA GRANDE",
+        "punto_focal": "ETCR Simón Trinidad – vereda Tierra Grata",
+        "docente": "Docente de prueba A",
+        "aula": "Aula de prueba A2"
+      },
+      "estudiantes": {
+        "asistencia_z1_aula_50_1": "PRUEBA-Z1-22-1",
+        "asistencia_z1_aula_50_2": "PRUEBA-Z1-22-2"
+      }
+    },
+    "z1_aula_52": {
+      "docente": "z1_docente_51",
+      "institucion": "z1_institucion_47",
+      "punto_focal": "z1_punto_focal_39",
+      "municipio": "z1_municipio_38",
+      "departamento": "z1_departamento_37",
+      "campos": [
+        "asistencia_z1_aula_52_1",
+        "asistencia_z1_aula_52_2"
+      ],
+      "etiquetas": {
+        "departamento": "Cesar",
+        "municipio": "Manaure",
+        "institucion": "INSTITUCION EDUCATIVA SAN ANTONIO – SEDE CASA GRANDE",
+        "punto_focal": "ETCR Simón Trinidad – vereda Tierra Grata",
+        "docente": "Docente de prueba B",
+        "aula": "Aula de prueba B1"
+      },
+      "estudiantes": {
+        "asistencia_z1_aula_52_1": "PRUEBA-Z1-23-1",
+        "asistencia_z1_aula_52_2": "PRUEBA-Z1-23-2"
+      }
+    },
+    "z1_aula_53": {
+      "docente": "z1_docente_51",
+      "institucion": "z1_institucion_47",
+      "punto_focal": "z1_punto_focal_39",
+      "municipio": "z1_municipio_38",
+      "departamento": "z1_departamento_37",
+      "campos": [
+        "asistencia_z1_aula_53_1",
+        "asistencia_z1_aula_53_2"
+      ],
+      "etiquetas": {
+        "departamento": "Cesar",
+        "municipio": "Manaure",
+        "institucion": "INSTITUCION EDUCATIVA SAN ANTONIO – SEDE CASA GRANDE",
+        "punto_focal": "ETCR Simón Trinidad – vereda Tierra Grata",
+        "docente": "Docente de prueba B",
+        "aula": "Aula de prueba B2"
+      },
+      "estudiantes": {
+        "asistencia_z1_aula_53_1": "PRUEBA-Z1-24-1",
+        "asistencia_z1_aula_53_2": "PRUEBA-Z1-24-2"
+      }
+    },
+    "z1_aula_56": {
+      "docente": "z1_docente_55",
+      "institucion": "z1_institucion_54",
+      "punto_focal": "z1_punto_focal_39",
+      "municipio": "z1_municipio_38",
+      "departamento": "z1_departamento_37",
+      "campos": [
+        "asistencia_z1_aula_56_1",
+        "asistencia_z1_aula_56_2"
+      ],
+      "etiquetas": {
+        "departamento": "Cesar",
+        "municipio": "Manaure",
+        "institucion": "INSTITUCION EDUCATIVA SAN ANTONIO – SEDE SABANAS DE LEON",
+        "punto_focal": "ETCR Simón Trinidad – vereda Tierra Grata",
+        "docente": "Docente de prueba A",
+        "aula": "Aula de prueba A1"
+      },
+      "estudiantes": {
+        "asistencia_z1_aula_56_1": "PRUEBA-Z1-25-1",
+        "asistencia_z1_aula_56_2": "PRUEBA-Z1-25-2"
+      }
+    },
+    "z1_aula_57": {
+      "docente": "z1_docente_55",
+      "institucion": "z1_institucion_54",
+      "punto_focal": "z1_punto_focal_39",
+      "municipio": "z1_municipio_38",
+      "departamento": "z1_departamento_37",
+      "campos": [
+        "asistencia_z1_aula_57_1",
+        "asistencia_z1_aula_57_2"
+      ],
+      "etiquetas": {
+        "departamento": "Cesar",
+        "municipio": "Manaure",
+        "institucion": "INSTITUCION EDUCATIVA SAN ANTONIO – SEDE SABANAS DE LEON",
+        "punto_focal": "ETCR Simón Trinidad – vereda Tierra Grata",
+        "docente": "Docente de prueba A",
+        "aula": "Aula de prueba A2"
+      },
+      "estudiantes": {
+        "asistencia_z1_aula_57_1": "PRUEBA-Z1-26-1",
+        "asistencia_z1_aula_57_2": "PRUEBA-Z1-26-2"
+      }
+    },
+    "z1_aula_59": {
+      "docente": "z1_docente_58",
+      "institucion": "z1_institucion_54",
+      "punto_focal": "z1_punto_focal_39",
+      "municipio": "z1_municipio_38",
+      "departamento": "z1_departamento_37",
+      "campos": [
+        "asistencia_z1_aula_59_1",
+        "asistencia_z1_aula_59_2"
+      ],
+      "etiquetas": {
+        "departamento": "Cesar",
+        "municipio": "Manaure",
+        "institucion": "INSTITUCION EDUCATIVA SAN ANTONIO – SEDE SABANAS DE LEON",
+        "punto_focal": "ETCR Simón Trinidad – vereda Tierra Grata",
+        "docente": "Docente de prueba B",
+        "aula": "Aula de prueba B1"
+      },
+      "estudiantes": {
+        "asistencia_z1_aula_59_1": "PRUEBA-Z1-27-1",
+        "asistencia_z1_aula_59_2": "PRUEBA-Z1-27-2"
+      }
+    },
+    "z1_aula_60": {
+      "docente": "z1_docente_58",
+      "institucion": "z1_institucion_54",
+      "punto_focal": "z1_punto_focal_39",
+      "municipio": "z1_municipio_38",
+      "departamento": "z1_departamento_37",
+      "campos": [
+        "asistencia_z1_aula_60_1",
+        "asistencia_z1_aula_60_2"
+      ],
+      "etiquetas": {
+        "departamento": "Cesar",
+        "municipio": "Manaure",
+        "institucion": "INSTITUCION EDUCATIVA SAN ANTONIO – SEDE SABANAS DE LEON",
+        "punto_focal": "ETCR Simón Trinidad – vereda Tierra Grata",
+        "docente": "Docente de prueba B",
+        "aula": "Aula de prueba B2"
+      },
+      "estudiantes": {
+        "asistencia_z1_aula_60_1": "PRUEBA-Z1-28-1",
+        "asistencia_z1_aula_60_2": "PRUEBA-Z1-28-2"
+      }
+    },
+    "z1_aula_66": {
+      "docente": "z1_docente_65",
+      "institucion": "z1_institucion_64",
+      "punto_focal": "z1_punto_focal_63",
+      "municipio": "z1_municipio_62",
+      "departamento": "z1_departamento_61",
+      "campos": [
+        "asistencia_z1_aula_66_1",
+        "asistencia_z1_aula_66_2"
+      ],
+      "etiquetas": {
+        "departamento": "Chocó",
+        "municipio": "Medio Atrato",
+        "institucion": "Institución de prueba",
+        "punto_focal": "NAR Medio Atrato",
+        "docente": "Docente de prueba A",
+        "aula": "Aula de prueba A1"
+      },
+      "estudiantes": {
+        "asistencia_z1_aula_66_1": "PRUEBA-Z1-29-1",
+        "asistencia_z1_aula_66_2": "PRUEBA-Z1-29-2"
+      }
+    },
+    "z1_aula_67": {
+      "docente": "z1_docente_65",
+      "institucion": "z1_institucion_64",
+      "punto_focal": "z1_punto_focal_63",
+      "municipio": "z1_municipio_62",
+      "departamento": "z1_departamento_61",
+      "campos": [
+        "asistencia_z1_aula_67_1",
+        "asistencia_z1_aula_67_2"
+      ],
+      "etiquetas": {
+        "departamento": "Chocó",
+        "municipio": "Medio Atrato",
+        "institucion": "Institución de prueba",
+        "punto_focal": "NAR Medio Atrato",
+        "docente": "Docente de prueba A",
+        "aula": "Aula de prueba A2"
+      },
+      "estudiantes": {
+        "asistencia_z1_aula_67_1": "PRUEBA-Z1-30-1",
+        "asistencia_z1_aula_67_2": "PRUEBA-Z1-30-2"
+      }
+    },
+    "z1_aula_69": {
+      "docente": "z1_docente_68",
+      "institucion": "z1_institucion_64",
+      "punto_focal": "z1_punto_focal_63",
+      "municipio": "z1_municipio_62",
+      "departamento": "z1_departamento_61",
+      "campos": [
+        "asistencia_z1_aula_69_1",
+        "asistencia_z1_aula_69_2"
+      ],
+      "etiquetas": {
+        "departamento": "Chocó",
+        "municipio": "Medio Atrato",
+        "institucion": "Institución de prueba",
+        "punto_focal": "NAR Medio Atrato",
+        "docente": "Docente de prueba B",
+        "aula": "Aula de prueba B1"
+      },
+      "estudiantes": {
+        "asistencia_z1_aula_69_1": "PRUEBA-Z1-31-1",
+        "asistencia_z1_aula_69_2": "PRUEBA-Z1-31-2"
+      }
+    },
+    "z1_aula_70": {
+      "docente": "z1_docente_68",
+      "institucion": "z1_institucion_64",
+      "punto_focal": "z1_punto_focal_63",
+      "municipio": "z1_municipio_62",
+      "departamento": "z1_departamento_61",
+      "campos": [
+        "asistencia_z1_aula_70_1",
+        "asistencia_z1_aula_70_2"
+      ],
+      "etiquetas": {
+        "departamento": "Chocó",
+        "municipio": "Medio Atrato",
+        "institucion": "Institución de prueba",
+        "punto_focal": "NAR Medio Atrato",
+        "docente": "Docente de prueba B",
+        "aula": "Aula de prueba B2"
+      },
+      "estudiantes": {
+        "asistencia_z1_aula_70_1": "PRUEBA-Z1-32-1",
+        "asistencia_z1_aula_70_2": "PRUEBA-Z1-32-2"
+      }
+    },
+    "z1_aula_76": {
+      "docente": "z1_docente_75",
+      "institucion": "z1_institucion_74",
+      "punto_focal": "z1_punto_focal_73",
+      "municipio": "z1_municipio_72",
+      "departamento": "z1_departamento_71",
+      "campos": [
+        "asistencia_z1_aula_76_1",
+        "asistencia_z1_aula_76_2"
+      ],
+      "etiquetas": {
+        "departamento": "La Guajira",
+        "municipio": "Fonseca",
+        "institucion": "Institución de prueba",
+        "punto_focal": "ETCR Pondores",
+        "docente": "Docente de prueba A",
+        "aula": "Aula de prueba A1"
+      },
+      "estudiantes": {
+        "asistencia_z1_aula_76_1": "PRUEBA-Z1-33-1",
+        "asistencia_z1_aula_76_2": "PRUEBA-Z1-33-2"
+      }
+    },
+    "z1_aula_77": {
+      "docente": "z1_docente_75",
+      "institucion": "z1_institucion_74",
+      "punto_focal": "z1_punto_focal_73",
+      "municipio": "z1_municipio_72",
+      "departamento": "z1_departamento_71",
+      "campos": [
+        "asistencia_z1_aula_77_1",
+        "asistencia_z1_aula_77_2"
+      ],
+      "etiquetas": {
+        "departamento": "La Guajira",
+        "municipio": "Fonseca",
+        "institucion": "Institución de prueba",
+        "punto_focal": "ETCR Pondores",
+        "docente": "Docente de prueba A",
+        "aula": "Aula de prueba A2"
+      },
+      "estudiantes": {
+        "asistencia_z1_aula_77_1": "PRUEBA-Z1-34-1",
+        "asistencia_z1_aula_77_2": "PRUEBA-Z1-34-2"
+      }
+    },
+    "z1_aula_79": {
+      "docente": "z1_docente_78",
+      "institucion": "z1_institucion_74",
+      "punto_focal": "z1_punto_focal_73",
+      "municipio": "z1_municipio_72",
+      "departamento": "z1_departamento_71",
+      "campos": [
+        "asistencia_z1_aula_79_1",
+        "asistencia_z1_aula_79_2"
+      ],
+      "etiquetas": {
+        "departamento": "La Guajira",
+        "municipio": "Fonseca",
+        "institucion": "Institución de prueba",
+        "punto_focal": "ETCR Pondores",
+        "docente": "Docente de prueba B",
+        "aula": "Aula de prueba B1"
+      },
+      "estudiantes": {
+        "asistencia_z1_aula_79_1": "PRUEBA-Z1-35-1",
+        "asistencia_z1_aula_79_2": "PRUEBA-Z1-35-2"
+      }
+    },
+    "z1_aula_80": {
+      "docente": "z1_docente_78",
+      "institucion": "z1_institucion_74",
+      "punto_focal": "z1_punto_focal_73",
+      "municipio": "z1_municipio_72",
+      "departamento": "z1_departamento_71",
+      "campos": [
+        "asistencia_z1_aula_80_1",
+        "asistencia_z1_aula_80_2"
+      ],
+      "etiquetas": {
+        "departamento": "La Guajira",
+        "municipio": "Fonseca",
+        "institucion": "Institución de prueba",
+        "punto_focal": "ETCR Pondores",
+        "docente": "Docente de prueba B",
+        "aula": "Aula de prueba B2"
+      },
+      "estudiantes": {
+        "asistencia_z1_aula_80_1": "PRUEBA-Z1-36-1",
+        "asistencia_z1_aula_80_2": "PRUEBA-Z1-36-2"
+      }
+    },
+    "z1_aula_86": {
+      "docente": "z1_docente_85",
+      "institucion": "z1_institucion_84",
+      "punto_focal": "z1_punto_focal_83",
+      "municipio": "z1_municipio_82",
+      "departamento": "z1_departamento_81",
+      "campos": [
+        "asistencia_z1_aula_86_1",
+        "asistencia_z1_aula_86_2"
+      ],
+      "etiquetas": {
+        "departamento": "Norte de Santander",
+        "municipio": "Tibú",
+        "institucion": "Institución de prueba",
+        "punto_focal": "ETCR El Negro Eliécer (vereda Oripaya)",
+        "docente": "Docente de prueba A",
+        "aula": "Aula de prueba A1"
+      },
+      "estudiantes": {
+        "asistencia_z1_aula_86_1": "PRUEBA-Z1-37-1",
+        "asistencia_z1_aula_86_2": "PRUEBA-Z1-37-2"
+      }
+    },
+    "z1_aula_87": {
+      "docente": "z1_docente_85",
+      "institucion": "z1_institucion_84",
+      "punto_focal": "z1_punto_focal_83",
+      "municipio": "z1_municipio_82",
+      "departamento": "z1_departamento_81",
+      "campos": [
+        "asistencia_z1_aula_87_1",
+        "asistencia_z1_aula_87_2"
+      ],
+      "etiquetas": {
+        "departamento": "Norte de Santander",
+        "municipio": "Tibú",
+        "institucion": "Institución de prueba",
+        "punto_focal": "ETCR El Negro Eliécer (vereda Oripaya)",
+        "docente": "Docente de prueba A",
+        "aula": "Aula de prueba A2"
+      },
+      "estudiantes": {
+        "asistencia_z1_aula_87_1": "PRUEBA-Z1-38-1",
+        "asistencia_z1_aula_87_2": "PRUEBA-Z1-38-2"
+      }
+    },
+    "z1_aula_89": {
+      "docente": "z1_docente_88",
+      "institucion": "z1_institucion_84",
+      "punto_focal": "z1_punto_focal_83",
+      "municipio": "z1_municipio_82",
+      "departamento": "z1_departamento_81",
+      "campos": [
+        "asistencia_z1_aula_89_1",
+        "asistencia_z1_aula_89_2"
+      ],
+      "etiquetas": {
+        "departamento": "Norte de Santander",
+        "municipio": "Tibú",
+        "institucion": "Institución de prueba",
+        "punto_focal": "ETCR El Negro Eliécer (vereda Oripaya)",
+        "docente": "Docente de prueba B",
+        "aula": "Aula de prueba B1"
+      },
+      "estudiantes": {
+        "asistencia_z1_aula_89_1": "PRUEBA-Z1-39-1",
+        "asistencia_z1_aula_89_2": "PRUEBA-Z1-39-2"
+      }
+    },
+    "z1_aula_90": {
+      "docente": "z1_docente_88",
+      "institucion": "z1_institucion_84",
+      "punto_focal": "z1_punto_focal_83",
+      "municipio": "z1_municipio_82",
+      "departamento": "z1_departamento_81",
+      "campos": [
+        "asistencia_z1_aula_90_1",
+        "asistencia_z1_aula_90_2"
+      ],
+      "etiquetas": {
+        "departamento": "Norte de Santander",
+        "municipio": "Tibú",
+        "institucion": "Institución de prueba",
+        "punto_focal": "ETCR El Negro Eliécer (vereda Oripaya)",
+        "docente": "Docente de prueba B",
+        "aula": "Aula de prueba B2"
+      },
+      "estudiantes": {
+        "asistencia_z1_aula_90_1": "PRUEBA-Z1-40-1",
+        "asistencia_z1_aula_90_2": "PRUEBA-Z1-40-2"
+      }
+    }
+  }
+}

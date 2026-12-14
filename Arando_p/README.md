@@ -1,5 +1,7 @@
 # Arando la Educación
 
+La [adaptación para la Universidad de Nariño](universidad/README.md) contiene el demo Node.js y Angular, el esquema PostgreSQL 9.5 con Sequelize y el informe Jasper. Incluye el [diagrama ER](universidad/docs/modelo-er.svg) y el [informe de la reunión](universidad/docs/informe-reunion.pdf).
+
 Backend Django del piloto para gestionar sesiones, matrículas y asistencias por
 CLEI, importar registros desde KoboToolbox y generar alertas de inasistencia.
 `core` y `seguimiento` contienen las aplicaciones. La configuración y los
@@ -99,6 +101,9 @@ El catálogo inicial cubre los 24 municipios identificados en este corte.
 
 ## Retomar el trabajo
 
+- [Modelo de referencia anterior a la reestructuración](docs/modelo_referencia_piloto_2026-12-05.md),
+  [diccionario de datos](docs/diccionario_datos_piloto_2026-12-05.md) y
+  [esquema PostgreSQL](docs/esquema_piloto_2026-12-05.sql) del piloto al 5 de diciembre de 2026.
 - [Sesiones automáticas](docs/03_sesiones_automaticas.md). Flujo de creación de
   sesiones a partir de los registros de Kobo.
 - [Recepción grupal activa](docs/10_recepcion_grupal_activa.md). Contrato

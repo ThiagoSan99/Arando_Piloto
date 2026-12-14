@@ -6,6 +6,8 @@ ARANDO_DB_PASSWORD=
 KOBO_API_TOKEN=
 # Descomentar solo si se necesita cambiar el UID del formulario legado.
 # KOBO_FORM_UID=
+# UID del proyecto del formulario piloto de Zona 1.
+KOBO_ZONA1_UID=
 
 # Correo SMTP y destinatarios de alertas separados por comas.
 ARANDO_EMAIL_USER=
