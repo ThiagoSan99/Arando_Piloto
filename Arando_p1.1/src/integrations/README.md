@@ -1,0 +1,2 @@
+# Integraciones externas
+El cliente paginado de Kobo lee la API v2 del proyecto configurado. La sincronización llama a la recepción transaccional por envío y continúa con las respuestas siguientes ante un rechazo de validación. El servidor inicia un ciclo al arrancar y espera 60 segundos después de cada ciclo. Las ausencias generan casos y, cuando hay destinatarios configurados, avisos pendientes. El transporte SMTP sigue pendiente.

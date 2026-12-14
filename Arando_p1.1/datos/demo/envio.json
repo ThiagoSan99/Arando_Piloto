@@ -1,0 +1,15 @@
+{
+  "_id": 1001,
+  "_uuid": "7a786c70-4489-4dc1-b58a-2d08121118ee",
+  "codigo_institucion_001_001": "INST-PRUEBA-001",
+  "departamento": "z1_departamento_1",
+  "municipio": "z1_municipio_2",
+  "institucion": "z1_institucion_4",
+  "aula": "z1_aula_6",
+  "docente": "z1_docente_5",
+  "fecha": "2026-12-01",
+  "hora_inicio": "08:00:00.000-05:00",
+  "hora_fin": "10:00:00.000-05:00",
+  "asistencia_z1_aula_6_1": "PRESENTE",
+  "asistencia_z1_aula_6_2": "AUSENTE"
+}

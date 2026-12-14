@@ -1,0 +1,771 @@
+openapi: 3.1.0
+info:
+  title: Arando · Asistencia académica
+  version: '1.1'
+  description: API local de asistencia. Hay credenciales independientes para lectura académica, reportes, operación de revalidaciones y casos, y administración de sesiones.
+servers:
+  - url: http://127.0.0.1:3000
+security:
+  - bearer: []
+paths:
+  /api/admin/sesiones/asignaciones:
+    get:
+      operationId: asignacionesVigentes
+      summary: Buscar grupos con asignación activa en la fecha solicitada
+      security: [{ administrador: [] }]
+      parameters:
+        - $ref: '#/components/parameters/Fecha'
+      responses:
+        '200':
+          description: Grupos disponibles para programar clases
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    grupo_docente_id: { type: string }
+                    grupo_id: { type: string }
+                    clei_id: { type: string }
+                    clei_codigo: { type: string }
+                    horas_presenciales_maximas_semanales: { type: [integer, 'null'] }
+                    institucion_id: { type: string }
+                    aula_id: { type: string }
+                    docente_id: { type: string }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+  /api/admin/sesiones:
+    get:
+      operationId: listarSesiones
+      summary: Consultar clases por docente, grupo, estado o fechas
+      security: [{ administrador: [] }]
+      parameters:
+        - { name: grupo_docente_id, in: query, schema: { type: string } }
+        - { name: docente_id, in: query, schema: { type: string } }
+        - { name: estado, in: query, schema: { $ref: '#/components/schemas/EstadoSesion' } }
+        - { name: desde, in: query, schema: { type: string, format: date } }
+        - { name: hasta, in: query, schema: { type: string, format: date } }
+        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 50 } }
+        - { name: offset, in: query, schema: { type: integer, minimum: 0, maximum: 100000, default: 0 } }
+      responses:
+        '200':
+          description: Clases ordenadas por fecha y hora descendentes
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/Sesion' } }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+    post:
+      operationId: programarSesion
+      summary: Reservar una clase dentro del máximo semanal del grupo
+      security: [{ administrador: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/HorarioSesion'
+                - type: object
+                  required: [grupo_docente_id]
+                  properties:
+                    grupo_docente_id:
+                      oneOf:
+                        - { type: string, pattern: '^[1-9][0-9]{0,18}$' }
+                        - { type: integer, minimum: 1, maximum: 9007199254740991 }
+              unevaluatedProperties: false
+      responses:
+        '201': { $ref: '#/components/responses/SesionAdministrada' }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+  /api/admin/sesiones/{id}:
+    get:
+      operationId: consultarSesion
+      summary: Consultar una clase y sus reprogramaciones
+      security: [{ administrador: [] }]
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      responses:
+        '200': { $ref: '#/components/responses/SesionAdministrada' }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+  /api/admin/sesiones/{id}/cancelar:
+    post:
+      operationId: cancelarSesion
+      summary: Cancelar una clase programada
+      security: [{ administrador: [] }]
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/MotivoSesion'
+              unevaluatedProperties: false
+      responses:
+        '200': { $ref: '#/components/responses/SesionAdministrada' }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+  /api/admin/sesiones/{id}/reprogramar:
+    post:
+      operationId: reprogramarSesion
+      summary: Reemplazar una clase programada conservando su historial
+      security: [{ administrador: [] }]
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/MotivoSesion'
+                - $ref: '#/components/schemas/HorarioSesion'
+              unevaluatedProperties: false
+      responses:
+        '201': { $ref: '#/components/responses/SesionAdministrada' }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+  /api/casos:
+    get:
+      operationId: listarCasos
+      summary: Consultar hasta 50 expedientes por página, en orden descendente de ID
+      security: [{ operadorRevalidacion: [] }]
+      parameters:
+        - name: estado
+          in: query
+          schema: { $ref: '#/components/schemas/EstadoCaso' }
+        - name: antes
+          in: query
+          description: ID exclusivo del último caso de la página anterior.
+          schema: { type: string, pattern: '^[1-9][0-9]{0,18}$' }
+      responses:
+        '200':
+          description: Expedientes que coinciden con el filtro.
+          content:
+            application/json:
+              schema: { type: array, maxItems: 50, items: { $ref: '#/components/schemas/Caso' } }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '405': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+  /api/casos/{id}:
+    parameters: [{ $ref: '#/components/parameters/Id' }]
+    get:
+      operationId: consultarCaso
+      summary: Consultar un expediente y sus actuaciones en orden de registro
+      security: [{ operadorRevalidacion: [] }]
+      responses:
+        '200':
+          description: Expediente e historial leídos en la misma transacción.
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - { $ref: '#/components/schemas/Caso' }
+                  - type: object
+                    required: [historial]
+                    properties:
+                      historial: { type: array, items: { $ref: '#/components/schemas/Actuacion' } }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '405': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+  /api/casos/{id}/seguimientos:
+    parameters: [{ $ref: '#/components/parameters/Id' }]
+    post:
+      operationId: registrarSeguimiento
+      summary: Registrar una actuación y pasar el expediente a seguimiento
+      security: [{ operadorRevalidacion: [] }]
+      requestBody:
+        required: true
+        description: JSON de hasta 16 KiB. La API asigna el responsable y la fecha.
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [accion]
+              properties:
+                accion: { type: string, minLength: 1 }
+                observaciones: { type: [string, 'null'], minLength: 1 }
+      responses:
+        '201': { $ref: '#/components/responses/ActuacionRegistrada' }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '405': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+        '413': { $ref: '#/components/responses/Error' }
+        '415': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+  /api/casos/{id}/cierre:
+    parameters: [{ $ref: '#/components/parameters/Id' }]
+    post:
+      operationId: cerrarCaso
+      summary: Cerrar un caso abierto o en seguimiento y registrar el motivo
+      security: [{ operadorRevalidacion: [] }]
+      requestBody:
+        required: true
+        description: JSON de hasta 16 KiB. La API asigna el responsable y la fecha.
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [motivo]
+              properties:
+                motivo: { type: string, minLength: 1 }
+      responses:
+        '201': { $ref: '#/components/responses/ActuacionRegistrada' }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '405': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+        '413': { $ref: '#/components/responses/Error' }
+        '415': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+  /api/reportes/asistencia/sesiones/{id}:
+    get:
+      operationId: reporteAsistenciaSesion
+      summary: Consultar las marcas originales, su procedencia y su estado de revalidación
+      security:
+        - gestorReportes: []
+      parameters:
+        - {
+            name: id,
+            in: path,
+            required: true,
+            description: Identificador de sesión.,
+            schema: { type: string, pattern: '^[1-9][0-9]{0,18}$' },
+          }
+      responses:
+        '200':
+          description: Los totales de presentes y ausentes cuentan las marcas originales.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [sesion, totales, marcas]
+                properties:
+                  sesion:
+                    type: object
+                    properties:
+                      institucion: { type: [string, 'null'], description: Código Kobo de la institución del aula. }
+                  totales:
+                    type: object
+                    required: [marcas, presentes, ausentes]
+                    properties:
+                      marcas: { type: integer }
+                      presentes: { type: integer }
+                      ausentes: { type: integer }
+                  marcas:
+                    type: array
+                    items:
+                      type: object
+                      required: [estudiante, punto_focal, estado, revalidada, matricula_id, procedencia]
+                      properties:
+                        estudiante: { type: string }
+                        punto_focal: { $ref: '#/components/schemas/PuntoFocal' }
+                        estado: { enum: [PRESENTE, AUSENTE] }
+                        revalidada: { type: boolean }
+                        matricula_id: { type: [string, 'null'] }
+                        procedencia: { type: array, items: { type: object } }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '405': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+  /api/asistencias/ausencias-pendientes:
+    get:
+      operationId: ausenciasPendientes
+      summary: Consultar ausencias de sesiones realizadas con matrícula y sin decisión previa
+      security:
+        - operadorRevalidacion: []
+      parameters:
+        - {
+            name: antes,
+            in: query,
+            description: ID exclusivo de la última marca de la página anterior.,
+            schema: { type: string, pattern: '^[1-9][0-9]{0,18}$' },
+          }
+      responses:
+        '200':
+          description: Hasta 50 ausencias ordenadas por ID descendente.
+          content:
+            application/json:
+              schema:
+                type: array
+                maxItems: 50
+                items:
+                  type: object
+                  required: [asistencia_id, codigo_estudiante, sesion_id, fecha, matricula_id]
+                  properties:
+                    asistencia_id: { type: string }
+                    codigo_estudiante: { type: string }
+                    sesion_id: { type: string }
+                    fecha: { type: string, format: date }
+                    matricula_id: { type: string }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '405': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+  /api/asistencias/{id}/revalidaciones:
+    post:
+      operationId: registrarRevalidacion
+      summary: Registrar la primera decisión sobre una ausencia y actualizar el riesgo del caso activo
+      security:
+        - operadorRevalidacion: []
+      parameters:
+        - {
+            name: id,
+            in: path,
+            required: true,
+            description: Identificador de la marca de asistencia.,
+            schema: { type: string, pattern: '^[1-9][0-9]{0,18}$' },
+          }
+      requestBody:
+        required: true
+        description: JSON de hasta 16 KiB. El servidor determina el operador y la fecha de decisión en Bogotá.
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/DecisionAusencia' }
+      responses:
+        '201':
+          description: Decisión registrada y transacción confirmada.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  [
+                    id,
+                    asistencia_id,
+                    decision,
+                    tipo_autorizador,
+                    autorizado_por,
+                    registrado_por,
+                    motivo,
+                    fecha_decision,
+                  ]
+                properties:
+                  id: { type: string }
+                  asistencia_id: { type: string }
+                  decision: { enum: [APROBADA, RECHAZADA] }
+                  tipo_autorizador: { enum: [DOCENTE, COORDINADOR] }
+                  autorizado_por: { type: string }
+                  registrado_por: { type: string }
+                  motivo: { type: string }
+                  fecha_decision: { type: string, format: date }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '405': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+        '413': { $ref: '#/components/responses/Error' }
+        '415': { $ref: '#/components/responses/Error' }
+        '422': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+  /api/kobo/envios:
+    get:
+      operationId: listarEnviosKobo
+      summary: Últimos 50 recibos del formulario configurado
+      parameters:
+        - {
+            name: antes,
+            in: query,
+            schema: { type: string, pattern: '^[1-9][0-9]{0,18}$' },
+            description: ID de recibo exclusivo para continuar la página.,
+          }
+      responses:
+        '200':
+          description: Recibos en orden descendente con sus totales de asistencia
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id: { type: string }
+                    envio_id: { type: string }
+                    formulario_uid: { type: string }
+                    fecha_procesamiento: { type: string, format: date-time }
+                    sesion_id: { type: string }
+                    fecha: { type: string, format: date }
+                    aula: { type: string }
+                    marcas: { type: integer }
+                    presentes: { type: integer }
+                    ausentes: { type: integer }
+        '401': { $ref: '#/components/responses/Error' }
+        '400': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+  /api/salud:
+    get:
+      operationId: salud
+      summary: Disponibilidad de las tres vistas
+      security: []
+      responses:
+        '200':
+          description: Consulta disponible
+          headers:
+            X-Request-Id:
+              schema: { type: string, format: uuid }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Salud' }
+        '405': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+  /api/estudiantes/{codigo}/riesgo:
+    get:
+      operationId: riesgoEstudiante
+      summary: Indicadores de asistencia y riesgo
+      parameters:
+        - $ref: '#/components/parameters/Codigo'
+      responses:
+        '200':
+          description: Consulta disponible
+          headers:
+            X-Request-Id:
+              schema: { type: string, format: uuid }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Riesgo' }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '405': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+  /api/estudiantes/{codigo}/contexto:
+    get:
+      operationId: contextoEstudiante
+      summary: Habilitación y matrícula vigente
+      parameters:
+        - $ref: '#/components/parameters/Codigo'
+        - $ref: '#/components/parameters/Fecha'
+      responses:
+        '200':
+          description: Consulta disponible
+          headers:
+            X-Request-Id:
+              schema: { type: string, format: uuid }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ContextoEstudiante' }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '405': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+  /api/matriculas/{id}/horas:
+    get:
+      operationId: horasMatricula
+      summary: Cumplimiento del ciclo y faltantes de cada semana por matrícula
+      description: La duración se obtiene del intervalo de cada sesión. El grupo puede distribuir hasta 17 horas semanales para CLEI 1 a 4 y 8 para CLEI 5 y 6. Las metas son 400 y 220 horas respectivamente.
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      responses:
+        '200':
+          description: Consulta disponible
+          headers:
+            X-Request-Id:
+              schema: { type: string, format: uuid }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Horas' }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '405': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+  /api/formularios/{uid}/contexto:
+    get:
+      operationId: contextoFormulario
+      summary: Contexto docente y mapeo del formulario
+      parameters:
+        - $ref: '#/components/parameters/Uid'
+        - $ref: '#/components/parameters/Fecha'
+      responses:
+        '200':
+          description: Consulta disponible
+          headers:
+            X-Request-Id:
+              schema: { type: string, format: uuid }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ContextoFormulario' }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '405': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+components:
+  securitySchemes:
+    administrador: { type: http, scheme: bearer, description: Credencial exclusiva para la administración de sesiones académicas. }
+    gestorReportes: { type: http, scheme: bearer, description: Credencial de la persona gestora. }
+    operadorRevalidacion:
+      {
+        type: http,
+        scheme: bearer,
+        description: Credencial exclusiva asociada a un operador del demo.,
+      }
+    bearer: { type: http, scheme: bearer }
+  parameters:
+    Codigo: { name: codigo, in: path, required: true, schema: { type: string } }
+    Uid: { name: uid, in: path, required: true, schema: { type: string } }
+    Id:
+      {
+        name: id,
+        in: path,
+        required: true,
+        schema: { type: string, pattern: '^[1-9][0-9]{0,18}$' },
+        description: Entero positivo hasta 9223372036854775807.,
+      }
+    Fecha:
+      {
+        name: fecha,
+        in: query,
+        required: true,
+        schema: { type: string, format: date },
+        description: Una única fecha civil AAAA-MM-DD.,
+      }
+  responses:
+    SesionAdministrada:
+      description: Sesión consultada o resultante de la operación y su historial
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Sesion' }
+    ActuacionRegistrada:
+      description: Actuación y cambio de estado confirmados juntos en PostgreSQL.
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [caso, actuacion]
+            properties:
+              caso: { $ref: '#/components/schemas/Caso' }
+              actuacion: { $ref: '#/components/schemas/Actuacion' }
+    Error:
+      description: Error de consulta
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [error]
+            properties:
+              error: { type: string }
+  schemas:
+    EstadoSesion: { enum: [PROGRAMADA, REALIZADA, CANCELADA, REPROGRAMADA] }
+    HorarioSesion:
+      type: object
+      required: [fecha, hora_inicio, hora_fin]
+      properties:
+        fecha: { type: string, format: date }
+        hora_inicio: { type: string, example: '08:00' }
+        hora_fin: { type: string, example: '10:30' }
+    MotivoSesion:
+      type: object
+      required: [motivo]
+      properties:
+        motivo: { type: string, minLength: 1, maxLength: 1000 }
+    Sesion:
+      type: object
+      properties:
+        id: { type: string }
+        grupo_docente_id: { type: string }
+        grupo_id: { type: string }
+        fecha: { type: string, format: date }
+        hora_inicio: { type: string }
+        hora_fin: { type: string }
+        estado: { $ref: '#/components/schemas/EstadoSesion' }
+        clei_codigo: { type: string }
+        horas_presenciales_maximas_semanales: { type: [integer, 'null'] }
+        reemplaza_sesion_id: { type: [string, 'null'] }
+        motivo_cambio: { type: [string, 'null'] }
+        historial: { type: array, items: { type: object } }
+    PuntoFocal:
+      type: [string, 'null']
+      description: Lugar de procedencia del estudiante. La institución receptora se obtiene del aula.
+    EstadoCaso: { enum: [ABIERTA, EN_SEGUIMIENTO, CERRADA] }
+    Caso:
+      type: object
+      required: [id, codigo_estudiante, estado, nivel_actual, ausencias_efectivas, fecha_apertura, fecha_actualizacion, fecha_cierre]
+      properties:
+        id: { type: string }
+        codigo_estudiante: { type: string }
+        punto_focal: { $ref: '#/components/schemas/PuntoFocal' }
+        estado: { $ref: '#/components/schemas/EstadoCaso' }
+        nivel_actual: { enum: [TEMPRANA, AMARILLA, ROJA, null] }
+        ausencias_efectivas: { type: integer, minimum: 0 }
+        fecha_apertura: { type: string, format: date-time }
+        fecha_actualizacion: { type: string, format: date-time }
+        fecha_cierre: { type: [string, 'null'], format: date-time }
+    Actuacion:
+      type: object
+      required: [id, caso_id, tipo, responsable, accion, observaciones, motivo, fecha_registro]
+      properties:
+        id: { type: string }
+        caso_id: { type: string }
+        tipo: { enum: [SEGUIMIENTO, CIERRE] }
+        responsable: { type: string }
+        accion: { type: [string, 'null'] }
+        observaciones: { type: [string, 'null'] }
+        motivo: { type: [string, 'null'] }
+        fecha_registro: { type: string, format: date-time }
+    DecisionAusencia:
+      type: object
+      additionalProperties: false
+      required: [decision, tipo_autorizador, autorizado_por, motivo]
+      properties:
+        decision: { enum: [APROBADA, RECHAZADA] }
+        tipo_autorizador: { enum: [DOCENTE, COORDINADOR] }
+        autorizado_por: { type: string, minLength: 1 }
+        motivo: { type: string, minLength: 1 }
+    Salud:
+      type: object
+      additionalProperties: false
+      required: [estado]
+      properties:
+        estado: { const: disponible }
+    Riesgo:
+      type: object
+      additionalProperties: false
+      required:
+        [
+          estudiante_id,
+          codigo,
+          marcas,
+          presentes,
+          porcentaje_asistencia,
+          ausencias_historicas,
+          ausencias_revalidadas,
+          ausencias_efectivas,
+          nivel_riesgo,
+        ]
+      properties:
+        estudiante_id: { type: string }
+        codigo: { type: string }
+        punto_focal: { $ref: '#/components/schemas/PuntoFocal' }
+        marcas: { type: string }
+        presentes: { type: string }
+        porcentaje_asistencia: { type: string }
+        ausencias_historicas: { type: string }
+        ausencias_revalidadas: { type: string }
+        ausencias_efectivas: { type: string }
+        nivel_riesgo: { enum: [null, TEMPRANA, AMARILLA, ROJA] }
+    Horas:
+      type: object
+      additionalProperties: false
+      required:
+        [
+          matricula_id,
+          grupo_id,
+          estudiante_id,
+          horas_requeridas,
+          horas_cumplidas,
+          horas_pendientes,
+          porcentaje_cumplimiento,
+          horas_maximas_semanales,
+          horas_registradas,
+          horas_excedentes,
+          cumple_horas,
+          matricula_finalizada,
+          meta_pendiente_al_cierre,
+          fecha_corte,
+          semanas,
+        ]
+      properties:
+        matricula_id: { type: string }
+        grupo_id: { type: string }
+        estudiante_id: { type: string }
+        horas_requeridas: { type: integer }
+        horas_cumplidas: { type: string }
+        horas_pendientes: { type: string }
+        porcentaje_cumplimiento: { type: string }
+        horas_maximas_semanales: { type: [integer, 'null'] }
+        horas_registradas: { type: string }
+        horas_excedentes: { type: string }
+        cumple_horas: { type: [boolean, 'null'] }
+        matricula_finalizada: { type: boolean }
+        meta_pendiente_al_cierre: { type: [boolean, 'null'] }
+        fecha_corte: { type: string, format: date }
+        semanas: { type: array, items: { $ref: '#/components/schemas/Semana' } }
+    Semana:
+      type: object
+      properties:
+        semana_inicio: { type: string, format: date }
+        semana_fin: { type: string, format: date }
+        semana_cerrada: { type: boolean }
+        horas_programadas: { type: string }
+        horas_registradas: { type: string }
+        horas_cumplidas: { type: string }
+        horas_faltantes: { type: [string, 'null'] }
+        horas_disponibles: { type: [string, 'null'] }
+        horas_excedentes: { type: string }
+        sesiones_con_marca: { type: string }
+        sesiones_presentes: { type: string }
+        sesiones_revalidadas: { type: string }
+        ausencias_efectivas: { type: string }
+        alerta_semanal: { type: boolean, description: Semana cerrada con horas programadas pendientes. }
+    ContextoEstudiante:
+      type: object
+      additionalProperties: false
+      required: [id, codigo, estado, aula_id, clei_id, fecha, habilitacion_simat, matricula_vigente]
+      properties:
+        id: { type: string }
+        codigo: { type: string }
+        punto_focal: { $ref: '#/components/schemas/PuntoFocal' }
+        estado: { type: string }
+        aula_id: { type: [string, 'null'] }
+        clei_id: { type: [string, 'null'] }
+        fecha: { type: string, format: date }
+        habilitacion_simat: { type: [object, 'null'] }
+        matricula_vigente: { type: [object, 'null'] }
+    ContextoFormulario:
+      type: object
+      additionalProperties: false
+      required:
+        [uid, grupo_docente_id, formato, activo, fecha, docencia, asignacion_vigente, campos]
+      properties:
+        uid: { type: string }
+        grupo_docente_id: { type: string }
+        formato: { enum: [INDIVIDUAL, GRUPAL_V1] }
+        activo: { type: boolean }
+        fecha: { type: string, format: date }
+        docencia: { type: object }
+        asignacion_vigente: { type: [object, 'null'] }
+        campos: { type: array, items: { $ref: '#/components/schemas/Campo' } }
+    Campo:
+      type: object
+      additionalProperties: false
+      required: [campo, codigo_estudiante, pertenece_al_grupo, matricula_vigente_id]
+      properties:
+        campo: { type: string }
+        codigo_estudiante: { type: string }
+        punto_focal: { $ref: '#/components/schemas/PuntoFocal' }
+        pertenece_al_grupo: { type: boolean }
+        matricula_vigente_id: { type: [string, 'null'] }

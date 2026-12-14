@@ -1,0 +1,24 @@
+{
+  "name": "arando-p1-1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/servidor.js",
+    "dev": "node --watch --env-file-if-exists=.env src/servidor.js",
+    "test": "node --test \"test/unit/*.test.js\" \"test/contrato/*.test.js\"",
+    "test:integration": "node --test --test-concurrency=1 \"test/integracion/*.test.js\"",
+    "lint": "eslint src scripts test && prettier --check src/**/*.js scripts/*.js test/**/*.js",
+    "demo:preparar": "node --env-file-if-exists=.env scripts/preparar-demo.js",
+    "demo:recibir": "node --env-file-if-exists=.env scripts/recibir-demo.js",
+    "kobo:sincronizar": "node --env-file-if-exists=.env scripts/sincronizar.js"
+  },
+  "dependencies": {
+    "pg": "8.23.1",
+    "pg-hstore": "2.3.4",
+    "sequelize": "6.37.8"
+  },
+  "devDependencies": {
+    "eslint": "10.16.0",
+    "prettier": "3.10.2"
+  }
+}
